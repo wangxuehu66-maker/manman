@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>男人物化生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&amp;display=swap');
+        body {
+            font-family: 'Noto Sans SC', system-ui, sans-serif;
+        }
+        .luxury-bg {
+            background: linear-gradient(135deg, #1a1a1a, #2d1b0f);
+        }
+        .gold-text {
+            background: linear-gradient(90deg, #facc15, #fcd34d, #facc15);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .score-bar {
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="luxury-bg text-white min-h-screen">
+    <div class="max-w-4xl mx-auto p-8">
+        <!-- 标题 -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-4 mb-4">
+                <i class="fa-solid fa-crown text-6xl text-yellow-400"></i>
+                <h1 class="text-6xl font-bold gold-text tracking-widest">男人物化生成器</h1>
+                <i class="fa-solid fa-crown text-6xl text-yellow-400"></i>
+            </div>
+            <p class="text-yellow-300 text-xl">北京四环内 · BBA · 顶级男物量化评估系统</p>
+            <p class="text-gray-400 mt-2">输入数据 → 智能打分 → 一键生成专属报告</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <!-- 左侧表单 -->
+            <div class="bg-black/70 backdrop-blur-xl rounded-3xl p-8 border border-yellow-400/30">
+                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <i class="fa-solid fa-user-secret"></i>
+                    男物基本参数
+                </h2>
+
+                <form id="form" class="space-y-8">
+                    <!-- 姓名 -->
+                    <div>
+                        <label class="block text-sm text-yellow-300 mb-2">姓名</label>
+                        <input id="name" type="text" placeholder="张伟" 
+                               class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl focus:outline-none focus:border-yellow-400">
+                    </div>
+
+                    <!-- 年龄 -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm text-yellow-300 mb-2">年龄</label>
+                            <input id="age" type="number" min="18" max="60" value="32" 
+                                   class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-yellow-300 mb-2">年收入（万元）</label>
+                            <input id="income" type="number" min="0" value="85" 
+                                   class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                        </div>
+                    </div>
+
+                    <!-- 工作单位 -->
+                    <div>
+                        <label class="block text-sm text-yellow-300 mb-2">工作单位</label>
+                        <input id="work" type="text" placeholder="腾讯集团 / 国家电网" 
+                               class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                    </div>
+
+                    <!-- 车辆 + 居住环境 -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <!-- 车辆 -->
+                        <div>
+                            <label class="block text-sm text-yellow-300 mb-2">车辆情况</label>
+                            <select id="car" class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                                <option value="0">无车</option>
+                                <option value="40">普通轿车</option>
+                                <option value="75" selected>BBA（宝马/奔驰/奥迪）</option>
+                                <option value="95">保时捷/法拉利/兰博基尼</option>
+                            </select>
+                        </div>
+                        <!-- 居住环境 -->
+                        <div>
+                            <label class="block text-sm text-yellow-300 mb-2">居住环境（北京示例）</label>
+                            <select id="living" class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                                <option value="30">郊区/通州</option>
+                                <option value="65">五环外</option>
+                                <option value="85">四环内普通小区</option>
+                                <option value="100" selected>四环内豪宅（金融街/三里屯/朝阳公园）</option>
+                                <option value="95">上海浦东/广州珠江新城</option>
+                                <option value="70">其他城市核心区</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 父母 + 离异 + 学历 -->
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm text-yellow-300 mb-2">父母工作</label>
+                            <input id="parents" type="text" placeholder="公务员/企业家" 
+                                   class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-yellow-300 mb-2">是否离异</label>
+                            <select id="divorced" class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                                <option value="0">否（未婚/已婚稳定）</option>
+                                <option value="-40">是（扣分）</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-yellow-300 mb-2">大学学历</label>
+                            <select id="education" class="w-full bg-zinc-900 border border-yellow-400/30 rounded-2xl px-6 py-4 text-xl">
+                                <option value="40">大专/本科双非</option>
+                                <option value="75" selected>985/211</option>
+                                <option value="95">清北/海外藤校</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 兴趣爱好（多选） -->
+                    <div>
+                        <label class="block text-sm text-yellow-300 mb-3">兴趣爱好（多选，加分项）</label>
+                        <div class="grid grid-cols-3 gap-3 text-sm" id="hobbies">
+                            <label class="flex items-center gap-2 bg-zinc-900 p-3 rounded-2xl cursor-pointer hover:bg-yellow-400/10">
+                                <input type="checkbox" value="20" class="hobby-check"> <span>健身/马拉松</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-zinc-900 p-3 rounded-2xl cursor-pointer hover:bg-yellow-400/10">
+                                <input type="checkbox" value="25" class="hobby-check"> <span>高尔夫</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-zinc-900 p-3 rounded-2xl cursor-pointer hover:bg-yellow-400/10">
+                                <input type="checkbox" value="15" class="hobby-check"> <span>收藏名表</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-zinc-900 p-3 rounded-2xl cursor-pointer hover:bg-yellow-400/10">
+                                <input type="checkbox" value="20" class="hobby-check"> <span>旅行/滑雪</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-zinc-900 p-3 rounded-2xl cursor-pointer hover:bg-yellow-400/10">
+                                <input type="checkbox" value="30" class="hobby-check"> <span>投资/金融</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-zinc-900 p-3 rounded-2xl cursor-pointer hover:bg-yellow-400/10">
+                                <input type="checkbox" value="15" class="hobby-check"> <span>红酒/雪茄</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 主观价值（滑块） -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="flex justify-between text-sm text-yellow-300 mb-2">
+                                <span>情绪价值（1-10）</span>
+                                <span id="emo-val">8</span>
+                            </label>
+                            <input type="range" id="emotional" min="1" max="10" value="8" 
+                                   class="w-full accent-yellow-400">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-sm text-yellow-300 mb-2">
+                                <span>社会价值（1-10）</span>
+                                <span id="soc-val">9</span>
+                            </label>
+                            <input type="range" id="social" min="1" max="10" value="9" 
+                                   class="w-full accent-yellow-400">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-sm text-yellow-300 mb-2">
+                                <span>生理价值（1-10）</span>
+                                <span id="phy-val">8</span>
+                            </label>
+                            <input type="range" id="physiological" min="1" max="10" value="8" 
+                                   class="w-full accent-yellow-400">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="generateReport()"
+                            class="w-full bg-gradient-to-r from-yellow-400 to-amber-600 hover:from-yellow-300 hover:to-amber-500 text-black font-bold text-2xl py-6 rounded-3xl flex items-center justify-center gap-3 transition-all active:scale-95">
+                        <i class="fa-solid fa-calculator"></i>
+                        开始物化打分
+                    </button>
+                </form>
+            </div>
+
+            <!-- 右侧结果区（初始隐藏，生成后显示） -->
+            <div id="result" class="hidden bg-black/70 backdrop-blur-xl rounded-3xl p-8 border border-yellow-400/30 flex flex-col">
+                <div class="text-center mb-8">
+                    <h2 id="report-name" class="text-4xl font-bold gold-text"></h2>
+                    <p class="text-yellow-300 text-xl mt-2">专属男人物化报告</p>
+                </div>
+
+                <!-- 总分 -->
+                <div class="text-center mb-10">
+                    <div class="inline-block bg-zinc-900 rounded-3xl px-12 py-6">
+                        <div class="text-7xl font-bold text-yellow-400" id="total-score">92</div>
+                        <div class="text-sm text-gray-400 -mt-2">男物指数 / 100</div>
+                    </div>
+                    <div id="rank" class="mt-4 text-2xl font-bold text-emerald-400"></div>
+                </div>
+
+                <!-- 维度打分 -->
+                <div class="space-y-7">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-yellow-300">经济维度</span>
+                            <span id="eco-score" class="font-bold">95</span>
+                        </div>
+                        <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+                            <div id="eco-bar" class="score-bar h-full bg-gradient-to-r from-yellow-400 to-amber-500 w-[95%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-yellow-300">社会地位</span>
+                            <span id="soc-score" class="font-bold">88</span>
+                        </div>
+                        <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+                            <div id="soc-bar" class="score-bar h-full bg-gradient-to-r from-yellow-400 to-amber-500 w-[88%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-yellow-300">生理吸引力</span>
+                            <span id="phy-score" class="font-bold">82</span>
+                        </div>
+                        <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+                            <div id="phy-bar" class="score-bar h-full bg-gradient-to-r from-yellow-400 to-amber-500 w-[82%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-yellow-300">情绪价值</span>
+                            <span id="emo-score" class="font-bold">80</span>
+                        </div>
+                        <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+                            <div id="emo-bar" class="score-bar h-full bg-gradient-to-r from-yellow-400 to-amber-500 w-[80%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 报告描述 -->
+                <div id="description" class="mt-10 bg-zinc-900/70 p-6 rounded-3xl text-yellow-200 leading-relaxed text-base">
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="mt-auto flex gap-4">
+                    <button onclick="resetForm()" 
+                            class="flex-1 bg-zinc-800 hover:bg-zinc-700 py-5 rounded-3xl text-lg font-medium">
+                        重新输入
+                    </button>
+                    <button onclick="window.location.reload()" 
+                            class="flex-1 bg-yellow-400 text-black hover:bg-yellow-300 py-5 rounded-3xl text-lg font-medium flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-share"></i>
+                        分享报告
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部说明 -->
+        <div class="text-center text-gray-500 text-xs mt-12">
+            纯前端本地运行 · 无需服务器 · 数据永不上传<br>
+            仅供娱乐 · 生活不是交易市场
+        </div>
+    </div>
+
+    <script>
+        // Tailwind 运行
+        function initTailwind() {
+            // 已通过 CDN 加载
+        }
+
+        // 实时更新滑块数值
+        document.getElementById('emotional').addEventListener('input', function() {
+            document.getElementById('emo-val').textContent = this.value;
+        });
+        document.getElementById('social').addEventListener('input', function() {
+            document.getElementById('soc-val').textContent = this.value;
+        });
+        document.getElementById('physiological').addEventListener('input', function() {
+            document.getElementById('phy-val').textContent = this.value;
+        });
+
+        function calculateScores() {
+            const name = document.getElementById('name').value || "神秘男物";
+            const age = parseInt(document.getElementById('age').value) || 32;
+            const income = parseInt(document.getElementById('income').value) || 0;
+            const work = document.getElementById('work').value.toLowerCase();
+            const carScore = parseInt(document.getElementById('car').value);
+            const livingScore = parseInt(document.getElementById('living').value);
+            const parents = document.getElementById('parents').value.toLowerCase();
+            const divorced = parseInt(document.getElementById('divorced').value);
+            const educationScore = parseInt(document.getElementById('education').value);
+            const emotional = parseInt(document.getElementById('emotional').value);
+            const social = parseInt(document.getElementById('social').value);
+            const physiological = parseInt(document.getElementById('physiological').value);
+
+            // 兴趣爱好加分
+            let hobbyBonus = 0;
+            document.querySelectorAll('.hobby-check:checked').forEach(cb => {
+                hobbyBonus += parseInt(cb.value);
+            });
+
+            // 智能计算各维度
+            // 经济维度 (收入 + 车辆 + 居住 + 兴趣)
+            let eco = Math.min(100, Math.floor(income / 1.2) + carScore + livingScore + hobbyBonus / 2);
+            if (income > 150) eco = 100;
+
+            // 社会地位 (工作 + 父母 + 学历 + 社会价值)
+            let soc = educationScore + social * 8;
+            if (work.includes('腾讯') || work.includes('阿里') || work.includes('华为') || work.includes('银行') || work.includes('政府')) soc += 25;
+            if (parents.includes('公务员') || parents.includes('企业家') || parents.includes('国企')) soc += 20;
+            soc = Math.min(100, Math.floor(soc));
+
+            // 生理吸引力 (年龄 + 生理价值)
+            let ageBonus = age >= 26 && age <= 38 ? 100 : (age < 26 ? 85 : 65);
+            let phy = Math.floor((ageBonus + physiological * 8) / 2);
+
+            // 情绪价值直接使用
+            let emo = emotional * 10;
+
+            // 总分（加权）
+            const total = Math.floor(eco * 0.35 + soc * 0.25 + phy * 0.20 + emo * 0.20);
+
+            // 等级
+            let rank = "";
+            if (total >= 95) rank = "🏆 顶级男物（市场价：保时捷911）";
+            else if (total >= 85) rank = "🌟 优质潜力股（市场价：BBA）";
+            else if (total >= 70) rank = "✅ 合格男物（市场价：普通轿车）";
+            else rank = "⚠️ 需要优化（市场价：自行车）";
+
+            // 描述模板
+            const desc = `${name}，${age}岁${income}万年收入的你，居住在北京${livingScore===100?'四环内豪宅':'核心区'}，开着${carScore>=75?'BBA':'豪华座驾'}，父母背景加持，学历985/211。<br><br>
+            你的经济维度碾压99%同龄人，社会地位稳如老狗。<br>
+            情绪价值${emotional}分，生理价值${physiological}分，综合男物指数高达 <span class="text-3xl font-bold text-yellow-400">${total}</span> 分！<br><br>
+            <span class="text-emerald-400">市场估值：相当于一辆${total>90?'保时捷911 Turbo':'奔驰S级'}，二手交易价仍能卖出高溢价。</span>`;
+
+            return {
+                name,
+                total,
+                rank,
+                eco: Math.min(100, eco),
+                soc: Math.min(100, soc),
+                phy: Math.min(100, phy),
+                emo: Math.min(100, emo),
+                description: desc
+            };
+        }
+
+        function generateReport() {
+            const scores = calculateScores();
+            
+            // 填充结果
+            document.getElementById('report-name').textContent = scores.name;
+            document.getElementById('total-score').textContent = scores.total;
+            document.getElementById('rank').innerHTML = scores.rank;
+            
+            document.getElementById('eco-score').textContent = scores.eco;
+            document.getElementById('eco-bar').style.width = scores.eco + '%';
+            
+            document.getElementById('soc-score').textContent = scores.soc;
+            document.getElementById('soc-bar').style.width = scores.soc + '%';
+            
+            document.getElementById('phy-score').textContent = scores.phy;
+            document.getElementById('phy-bar').style.width = scores.phy + '%';
+            
+            document.getElementById('emo-score').textContent = scores.emo;
+            document.getElementById('emo-bar').style.width = scores.emo + '%';
+            
+            document.getElementById('description').innerHTML = scores.description;
+
+            // 显示结果区，隐藏表单区（美观）
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('form').reset();
+            // 重置滑块显示
+            document.getElementById('emo-val').textContent = '8';
+            document.getElementById('soc-val').textContent = '9';
+            document.getElementById('phy-val').textContent = '8';
+        }
+
+        // 初始化
+        window.onload = function() {
+            initTailwind();
+            // 默认选中几个兴趣爱好
+            const defaultHobbies = document.querySelectorAll('.hobby-check');
+            defaultHobbies[0].checked = true;
+            defaultHobbies[4].checked = true;
+        };
+    </script>
+</body>
+</html>
